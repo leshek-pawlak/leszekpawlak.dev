@@ -7,6 +7,11 @@ updates:
       time: "03:00"
       timezone: "Europe/Warsaw"
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint / eslint-config-next support only typescript <6.1.0.
+      # Remove once they support TypeScript 7.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       all-dependencies:
         update-types:

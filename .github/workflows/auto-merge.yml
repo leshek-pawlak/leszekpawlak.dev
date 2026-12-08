@@ -40,6 +40,11 @@ jobs:
           npm ci --no-audit --no-fund --legacy-peer-deps \
             || npm install --no-audit --no-fund --legacy-peer-deps
 
+      - name: Run lint
+        # Catches toolchain incompatibilities that build does not, e.g. a
+        # TypeScript version that typescript-eslint cannot load.
+        run: npm run lint
+
       - name: Run build
         run: npm run build
         env:
